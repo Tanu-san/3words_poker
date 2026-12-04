@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+:root {
+  --bg-paper: #f6f4ec;
+  --ink: #0d0d0d;
+  --pure-white: #ffffff;
+  --accent-red: #e62325;
+  --accent-blue: #0047ff;
+  --accent-yellow: #ffd400;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-paper);
+  color: var(--ink);
+  font-family:
+    "Hiragino Kaku Gothic ProN",
+    "Hiragino Sans",
+    "Yu Gothic",
+    "Noto Sans JP",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Deconstructivist architectural broken-grid paper backdrop */
+.decon-canvas {
+  position: relative;
+  min-height: 100dvh;
+  background-color: var(--bg-paper);
+  background-image:
+    linear-gradient(to right, rgba(13, 13, 13, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(13, 13, 13, 0.055) 1px, transparent 1px);
+  background-size: 28px 28px;
+  overflow-x: hidden;
+}
+
+.decon-canvas::before {
+  content: "";
+  position: fixed;
+  top: -80px;
+  right: -120px;
+  width: 320px;
+  height: 180px;
+  background: var(--accent-yellow);
+  border: 3px solid var(--ink);
+  transform: rotate(14deg);
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.decon-canvas::after {
+  content: "";
+  position: fixed;
+  bottom: -90px;
+  left: -130px;
+  width: 280px;
+  height: 150px;
+  background: var(--accent-blue);
+  border: 3px solid var(--ink);
+  transform: rotate(-11deg);
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.16;
+}
+
+/* Hard flat offset shadows */
+.shadow-ink {
+  box-shadow: 5px 5px 0 0 var(--ink);
+}
+
+.shadow-ink-sm {
+  box-shadow: 3px 3px 0 0 var(--ink);
+}
+
+.shadow-red {
+  box-shadow: 6px 6px 0 0 var(--accent-red);
+}
+
+.shadow-blue {
+  box-shadow: 6px 6px 0 0 var(--accent-blue);
+}
+
+.shadow-yellow {
+  box-shadow: 6px 6px 0 0 var(--accent-yellow);
+}
+
+.shadow-ink-lg {
+  box-shadow: 8px 8px 0 0 var(--ink);
+}
+
+/* Tactile pressable button */
+.decon-btn {
+  border: 3px solid var(--ink);
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  transition:
+    transform 120ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 120ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 120ms ease;
+}
+
+.decon-btn:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 0 var(--ink);
+}
+
+.decon-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Playing card feel */
+.poker-card {
+  position: relative;
+  border: 3px solid var(--ink);
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 150ms ease,
+    color 150ms ease,
+    opacity 150ms ease;
+}
+
+.poker-card-unselected {
+  background-color: var(--pure-white);
+  color: var(--ink);
+  box-shadow: 5px 5px 0 0 var(--ink);
+}
+
+.poker-card-unselected:hover:not(:disabled) {
+  transform: translateY(-4px) rotate(0deg) !important;
+  box-shadow: 7px 9px 0 0 var(--ink);
+}
+
+.poker-card-pick-0 {
+  background-color: var(--accent-yellow);
+  color: var(--ink);
+  box-shadow: 7px 10px 0 0 var(--accent-red);
+  transform: translateY(-10px) rotate(0deg) !important;
+}
+
+.poker-card-pick-1 {
+  background-color: var(--accent-blue);
+  color: var(--pure-white);
+  box-shadow: 7px 10px 0 0 var(--accent-yellow);
+  transform: translateY(-10px) rotate(0deg) !important;
+}
+
+.poker-card-pick-2 {
+  background-color: var(--accent-red);
+  color: var(--pure-white);
+  box-shadow: 7px 10px 0 0 var(--accent-blue);
+  transform: translateY(-10px) rotate(0deg) !important;
+}
+
+.decon-input {
+  border: 3px solid var(--ink);
+  background: var(--pure-white);
+  color: var(--ink);
+  outline: none;
+  transition: box-shadow 120ms ease;
+}
+
+.decon-input:focus {
+  box-shadow: 4px 4px 0 0 var(--accent-blue);
+}
+
+/* Diagonal stripe accent */
+.decon-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #0d0d0d 0px,
+    #0d0d0d 6px,
+    #ffd400 6px,
+    #ffd400 12px
+  );
+}
